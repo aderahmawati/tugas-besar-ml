@@ -1,0 +1,232 @@
+{
+  "dataset": {
+    "total_rows": 7043,
+    "num_features": 21,
+    "duplicate_rows": 0,
+    "churn_count": 1869,
+    "retained_count": 5174,
+    "churn_rate": 26.54,
+    "missing_total_charges_fixed": 11,
+    "encoded_feature_count": 45,
+    "train_rows": 5634,
+    "test_rows": 1409
+  },
+  "recommended_threshold": 0.38,
+  "baseline_models": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7374,
+      "precision": 0.5034,
+      "recall": 0.7914,
+      "f1_score": 0.6154,
+      "roc_auc": 0.8408,
+      "confusion_matrix": {
+        "tn": 743,
+        "fp": 292,
+        "fn": 78,
+        "tp": 296
+      },
+      "name": "Logistic Regression (Default)",
+      "train_roc_auc": 0.8487,
+      "train_accuracy": 0.7549,
+      "cv_roc_auc_mean": 0.8451,
+      "cv_roc_auc_std": 0.0133,
+      "auc_gap": 0.0079,
+      "acc_gap": 0.0175,
+      "fit_status": "Goodfit"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.77,
+      "precision": 0.5658,
+      "recall": 0.5749,
+      "f1_score": 0.5703,
+      "roc_auc": 0.8175,
+      "confusion_matrix": {
+        "tn": 870,
+        "fp": 165,
+        "fn": 159,
+        "tp": 215
+      },
+      "name": "Random Forest (Default)",
+      "train_roc_auc": 0.9999,
+      "train_accuracy": 0.9979,
+      "cv_roc_auc_mean": 0.8167,
+      "cv_roc_auc_std": 0.0123,
+      "auc_gap": 0.1824,
+      "acc_gap": 0.2279,
+      "fit_status": "Overfit"
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.775,
+      "precision": 0.574,
+      "recall": 0.5909,
+      "f1_score": 0.5823,
+      "roc_auc": 0.817,
+      "confusion_matrix": {
+        "tn": 871,
+        "fp": 164,
+        "fn": 153,
+        "tp": 221
+      },
+      "name": "XGBoost (Default)",
+      "train_roc_auc": 0.9762,
+      "train_accuracy": 0.9253,
+      "cv_roc_auc_mean": 0.8246,
+      "cv_roc_auc_std": 0.0089,
+      "auc_gap": 0.1592,
+      "acc_gap": 0.1503,
+      "fit_status": "Overfit"
+    }
+  ],
+  "models": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7374,
+      "precision": 0.5034,
+      "recall": 0.7914,
+      "f1_score": 0.6154,
+      "roc_auc": 0.8409,
+      "confusion_matrix": {
+        "tn": 743,
+        "fp": 292,
+        "fn": 78,
+        "tp": 296
+      },
+      "name": "Logistic Regression (Tuned)",
+      "train_roc_auc": 0.8487,
+      "train_accuracy": 0.7545,
+      "cv_roc_auc_mean": 0.8452,
+      "cv_roc_auc_std": 0.0133,
+      "auc_gap": 0.0078,
+      "acc_gap": 0.0171,
+      "fit_status": "Goodfit",
+      "best_params": {
+        "C": 5.0,
+        "solver": "lbfgs"
+      }
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7665,
+      "precision": 0.5435,
+      "recall": 0.7513,
+      "f1_score": 0.6308,
+      "roc_auc": 0.8383,
+      "confusion_matrix": {
+        "tn": 799,
+        "fp": 236,
+        "fn": 93,
+        "tp": 281
+      },
+      "name": "Random Forest (Tuned)",
+      "train_roc_auc": 0.8797,
+      "train_accuracy": 0.7971,
+      "cv_roc_auc_mean": 0.8442,
+      "cv_roc_auc_std": 0.0088,
+      "auc_gap": 0.0414,
+      "acc_gap": 0.0306,
+      "fit_status": "Goodfit",
+      "best_params": {
+        "n_estimators": 150,
+        "min_samples_split": 20,
+        "min_samples_leaf": 6,
+        "max_features": "log2",
+        "max_depth": 8
+      }
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.7665,
+      "precision": 0.5447,
+      "recall": 0.7326,
+      "f1_score": 0.6249,
+      "roc_auc": 0.8433,
+      "confusion_matrix": {
+        "tn": 806,
+        "fp": 229,
+        "fn": 100,
+        "tp": 274
+      },
+      "name": "XGBoost Classifier (Tuned - Champion)",
+      "train_roc_auc": 0.8571,
+      "train_accuracy": 0.7858,
+      "cv_roc_auc_mean": 0.8478,
+      "cv_roc_auc_std": 0.0125,
+      "auc_gap": 0.0138,
+      "acc_gap": 0.0193,
+      "fit_status": "Goodfit",
+      "best_params": {
+        "subsample": 0.9,
+        "reg_lambda": 10.0,
+        "reg_alpha": 1.0,
+        "n_estimators": 150,
+        "min_child_weight": 5,
+        "max_depth": 2,
+        "learning_rate": 0.08,
+        "colsample_bytree": 0.7
+      }
+    }
+  ],
+  "champion_optimized": {
+    "threshold": 0.38,
+    "accuracy": 0.7232,
+    "precision": 0.4873,
+    "recall": 0.8182,
+    "f1_score": 0.6108,
+    "roc_auc": 0.8433,
+    "confusion_matrix": {
+      "tn": 713,
+      "fp": 322,
+      "fn": 68,
+      "tp": 306
+    },
+    "name": "XGBoost Tuned (Threshold 0.38)",
+    "train_roc_auc": 0.8571,
+    "auc_gap": 0.0138,
+    "fit_status": "Goodfit"
+  },
+  "feature_importance": [
+    {
+      "feature": "Contract_Month-to-month",
+      "importance": 0.2753
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "importance": 0.1357
+    },
+    {
+      "feature": "TechSupport_No",
+      "importance": 0.0894
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.0581
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.046
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "importance": 0.0393
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 0.0305
+    },
+    {
+      "feature": "SeniorCitizen",
+      "importance": 0.0212
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "importance": 0.0201
+    },
+    {
+      "feature": "Dependents_No",
+      "importance": 0.0198
+    }
+  ]
+}
